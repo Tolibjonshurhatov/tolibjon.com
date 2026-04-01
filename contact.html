@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Tolibjon - Portfolio - Contact</title>  
+        <link rel="icon" type="image/png" href="./images/pf.jpg">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="./css/shared.css">
+        <link rel="stylesheet" href="./css/contact.css">
+    </head>
+    <body>
+        <!-- Header section -->
+            <header class="main-header">
+                <div class="container">
+                <div class="main-header__brand">
+                    <a href="index.html">
+                        <img src="./images/pf1.png" alt="logo">
+                    </a>
+                </div>
+                <nav class="main-navigation">
+                    <ul class="main-navigation__items">
+                        <li class="main-navigation__item active">
+                            <a href="./index.html">Asosiy</a>
+                        </li>
+                        <li class="main-navigation__item">
+                            <a href="./aboutme.html">Men haqimda</a>
+                        </li>
+                        <li class="main-navigation__item">
+                            <a href="./xizmatlar.html">Xizmatlar</a>
+                        </li>
+                        <li class="main-navigation__item">
+                            <a href="./blog.html">Blog</a>
+                        </li>
+                        <li class="main-navigation__item">
+                            <a href="./contact.html">Bog'lanish</a>
+                        </li>
+                        <li class="main-navigation__item">
+                            <a href="./works.html">Ishlar</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+             </header>
+         <!--/Header section-->
+
+         <div class="container">
+            <section class="contact">
+                <div class="about-me__info">
+                    <h5 class="section-subtitle">
+                        Bog'lanish
+                        <span class="blur-line"></span>
+                    </h5>
+                    <h3 class="section-title">
+                        Men bilan bog'laning
+                    </h3>
+                </div>
+                    <form onsubmit="sendTelegram(event)">
+                    <textarea id="msgInput" rows="10" placeholder="Xabaringizni kiriting" name="message"></textarea>
+                    <div class="half-row contact__firstname">
+                        <input id="nameInput" type="text" placeholder="Ismingizni kiriting" name="firstname">
+                    </div>
+                    <div class="half-row contact__email">
+                        <input id="emailInput" type="email" placeholder="Emailingizni kiriting" name="email">
+                    </div>
+                    <input type="text" placeholder="Xat mazmuni" name="subject">
+                         <h4 class="section-subtitle">
+                        Bu yerga ismingiz va togri emailingizni kiriting va menga<br>
+                        takliflaringizni yoki harhil loyihalar boyicha aloqaga chiqing<br>
+                        Zakaslar olaman.faqat kerakli narsalar haqida yozing
+                    </h4>
+                    <button class="button contact__send" type="submit">Xabar yuborish</button>
+                </form>
+            </section>
+         </div>
+         <script>
+
+         /* TELEGRAM BOT */
+            function sendTelegram(e){
+            e.preventDefault();
+            const name=document.getElementById('nameInput').value;
+            const email=document.getElementById('emailInput').value;
+            const msg=document.getElementById('msgInput').value;
+            fetch('https://api.telegram.org/bot8296092377:AAHYT5fGzXOFsl6-YiWVhgOGREr14KJIX7c/sendMessage?chat_id=8177825691&text='+encodeURIComponent(`Name:${name}\nEmail:${email}\nMsg:${msg}`));
+            alert('Message sent to Telegram');
+            }
+
+            /* AI SCROLL */
+            window.addEventListener('scroll',()=>{
+            document.querySelectorAll('[data-depth]').forEach(el=>{
+            const d=el.dataset.depth;
+            el.style.transform=`translateY(${window.scrollY*d}px)`;
+            })
+            })
+</script>
+    </body>
+</html>
